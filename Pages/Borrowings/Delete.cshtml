@@ -1,0 +1,30 @@
+﻿@page
+@model Iuga_Denisa_Lab2.Pages.Borrowings.DeleteModel
+
+@{
+    ViewData["Title"] = "Delete Borrowing";
+}
+
+<h1>Delete Borrowing</h1>
+
+<h4>Are you sure you want to delete this record?</h4>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">Member</dt>
+    <dd class="col-sm-9">@Model.Borrowing.Member?.FirstName @Model.Borrowing.Member?.LastName</dd>
+
+    <dt class="col-sm-3">Book</dt>
+    <dd class="col-sm-9">@Model.Borrowing.Book?.Title</dd>
+
+    <dt class="col-sm-3">Author</dt>
+    <dd class="col-sm-9">@Model.Borrowing.Book?.Author?.LastName @Model.Borrowing.Book?.Author?.FirstName</dd>
+
+    <dt class="col-sm-3">Return Date</dt>
+    <dd class="col-sm-9">@Model.Borrowing.ReturnDate.ToShortDateString()</dd>
+</dl>
+
+<form method="post">
+    <input type="hidden" asp-for="Borrowing.ID" />
+    <input type="submit" value="Delete" class="btn btn-danger" /> |
+    <a asp-page="./Index">Back to List</a>
+</form>
